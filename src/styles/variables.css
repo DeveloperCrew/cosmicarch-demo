@@ -1,0 +1,32 @@
+:root {
+  /* Color */
+  --color-bg: #e6e0d7;
+  --color-header-bg: #ede8e1;
+  --color-header-border: #cfc9c1;
+  --color-ink: #2a231f;
+  --color-paper: #f3eee7;
+  --color-white: #ffffff;
+
+  /* Type */
+  --font-sans: var(--font-switzer), "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout: content is capped at 1360px and centered on wide screens */
+  --page-gutter: 34px;
+  --content-max: 1360px;
+  --content-width: min(100vw - 2 * var(--page-gutter), var(--content-max));
+  --page-inset: max(var(--page-gutter), (100% - var(--content-max)) / 2);
+
+  /* 1u = 1/1000 of the content width, so the whole design scales with it */
+  --u: calc(var(--content-width) / 1000);
+
+  --header-height: 72px;
+  --hero-height: 87.8svh;
+}
+
+@media (max-width: 809px) {
+  :root {
+    --page-gutter: 20px;
+    --u: 0.6px;
+    --header-height: 65px;
+  }
+}

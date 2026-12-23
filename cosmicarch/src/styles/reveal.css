@@ -1,0 +1,13 @@
+/* Shared scroll-reveal styles. Motion.tsx adds data-motion="on" to [data-motion-root]
+   and data-in to each [data-a] element once it scrolls into view. */
+[data-a] {
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    filter 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+[data-motion="on"] [data-a="up"]:not([data-in]) { opacity: 0; transform: translate3d(0, 28px, 0); }
+[data-motion="on"] [data-a="title"]:not([data-in]) { opacity: 0; transform: translate3d(0, 44px, 0); filter: blur(8px); }
+[data-motion="on"] [data-a="img"]:not([data-in]) { opacity: 0; transform: translate3d(0, 36px, 0); }
+[data-a="img"] img { transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-motion="on"] [data-a="img"]:not([data-in]) img { transform: scale(1.12); }

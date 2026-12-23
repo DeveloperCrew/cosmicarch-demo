@@ -1,0 +1,307 @@
+.projects {
+  --line: rgba(236, 224, 205, 0.16);
+  --muted: #b3a89c;
+
+  padding: 56px var(--page-inset) 140px;
+  background: #2d2420;
+  color: var(--color-paper);
+}
+
+/* Top bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.barLabel {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.range {
+  color: var(--muted);
+}
+
+.indexLink {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.indexLink:hover {
+  opacity: 0.7;
+}
+
+/* Featured project */
+.featured {
+  position: relative;
+  display: grid;
+  grid-template-columns: 35.3% 1fr;
+  margin-top: 64px;
+  margin-bottom: 104px;   /* was 48px */
+}
+
+.side {
+  padding-top: 16px;
+}
+
+.kicker {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.description {
+  max-width: 310px;
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.media {
+  position: relative;
+  height: calc(var(--u) * 500);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.featuredTitle {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 80);
+  z-index: 1;
+  font-size: calc(var(--u) * 53);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.card {
+  position: absolute;
+  right: 32px;
+  bottom: -48px;
+  z-index: 2;
+  width: 320px;
+  padding: 24px;
+  background: var(--color-header-bg);
+  color: var(--color-ink);
+}
+
+.card h4 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card dl {
+  margin: 20px 0 24px;
+}
+
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-header-border);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.card dt {
+  color: #6b625b;
+}
+
+.card dd {
+  margin: 0;
+}
+
+/* Index list */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 106px 1fr 190px 68px 110px 106px;
+  align-items: center;
+  height: calc(var(--u) * 91.5);
+  min-height: 96px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.name {
+  font-size: calc(var(--u) * 53);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--color-paper);
+  transition: transform 0.35s ease;
+}
+
+.row:hover .name {
+  transform: translateX(14px);
+}
+
+.area {
+  text-align: right;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 54px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: 64px 1fr 150px 56px 100px 90px;
+  }
+
+  .name {
+    font-size: 44px;
+  }
+
+  .featuredTitle {
+    font-size: 44px;
+  }
+
+  .media {
+    height: 460px;
+  }
+}
+
+/* Phone */
+@media (max-width: 809px) {
+  .projects {
+    padding: 28px var(--page-gutter) 72px;
+  }
+
+  .range {
+    display: none;
+  }
+
+  .bar {
+    padding-bottom: 22px;
+  }
+
+  .featured {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+    margin-bottom: 48px;
+  }
+
+  .side {
+    order: 1;
+    padding-top: 0;
+  }
+
+  .featuredTitle {
+    order: 2;
+  }
+
+  .media {
+    order: 3;
+  }
+
+  .card {
+    order: 4;
+  }
+
+  .description {
+    max-width: none;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .featuredTitle {
+    position: static;
+    margin: 24px 0 24px;
+    font-size: 40px;
+    white-space: normal;
+  }
+
+  .media {
+    height: auto;
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .card {
+    position: static;
+    width: auto;
+    padding: 24px;
+  }
+
+  .row {
+    grid-template-columns: auto auto auto auto;
+    grid-template-areas:
+      "num num num num"
+      "name name name name"
+      "loc year type area";
+    justify-content: start;
+    column-gap: 24px;
+    row-gap: 6px;
+    height: auto;
+    min-height: 0;
+    padding: 20px 0 22px;
+  }
+
+  .number {
+    grid-area: num;
+  }
+
+  .name {
+    grid-area: name;
+    font-size: 36px;
+  }
+
+  .location {
+    grid-area: loc;
+  }
+
+  .year {
+    grid-area: year;
+  }
+
+  .typology {
+    grid-area: type;
+  }
+
+  .area {
+    grid-area: area;
+    text-align: left;
+  }
+
+  .row:hover .name {
+    transform: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 32px;
+  }
+}
